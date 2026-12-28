@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport Car Park</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Airport Car Park</h1>
+  <form id="booking-form" novalidate>
+    <label for="plate">Number plate</label>
+    <input id="plate" autocomplete="off" placeholder="MH12AB1234">
+
+    <label for="entry">Entry</label>
+    <input id="entry" type="datetime-local">
+
+    <label for="exit">Exit</label>
+    <input id="exit" type="datetime-local">
+
+    <label for="zone">Zone</label>
+    <select id="zone">
+      <option value="STANDARD">Standard</option>
+      <option value="PREMIUM">Premium (covered)</option>
+    </select>
+
+    <div class="actions">
+      <button type="button" id="quote">Get price</button>
+      <button type="submit" id="book">Book</button>
+    </div>
+  </form>
+  <p id="price" role="status"></p>
+  <p id="error" role="alert"></p>
+
+  <h2>Your bookings</h2>
+  <table>
+    <thead><tr><th>Reference</th><th>Plate</th><th>Zone</th><th>Price</th><th></th></tr></thead>
+    <tbody id="bookings"></tbody>
+  </table>
+</main>
+<script src="/jquery.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
